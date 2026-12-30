@@ -36,7 +36,14 @@ http.createServer((req,res)=>{
     if(!process.env.ADMIN_TOKEN || t!==process.env.ADMIN_TOKEN){ res.writeHead(403); return res.end('forbidden'); }
     let b=''; req.on('data',c=>b+=c); req.on('end',()=>{ try{
       const j=JSON.parse(b);
-      if(Array.isArray(j.accounts)) fs.writeFileSync(FILE, JSON.stringify(j.accounts,null,1));
+      if(Array.isArray(j.accounts)){
+        fs.writeFileSync(FILE, JSON.stringify(j.accounts,null,1));
+        const rl=(Array.isArray(j.rooms)&&j.rooms.length)?j.rooms:rooms;
+        S.length=0;
+        j.accounts.forEach((a,i)=>{ S.push({...a, room:rl[Math.floor(i/Math.ceil(j.accounts.length/rl.length))%rl.length], seat:i%20, joined:false, ok:0, fail:0, lastOk:0}); });
+        S.forEach((s,i)=>setTimeout(function step(){ beat(s); setTimeout(step, HB_MS+(i%7)*130); }, (i%20)*60));
+        console.log('state loaded: '+S.length+' accounts');
+      }
       if(Array.isArray(j.rooms)) fs.writeFileSync(path.join(DATA,'rooms.json'), JSON.stringify(j.rooms,null,1));
       res.writeHead(200); res.end('saved');
     }catch(e){ res.writeHead(400); res.end('bad json'); } }); return;
