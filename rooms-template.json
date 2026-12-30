@@ -1,0 +1,51 @@
+[
+ {
+  "id": "c617dd1e-7f06-40f8-bfc2-5425f25fd71b",
+  "title": "غرفة الأصدقاء",
+  "room_no": 1022,
+  "created": false,
+  "owner": "Test01"
+ },
+ {
+  "id": "297365e3-8f9a-410b-8fd6-b955370f4742",
+  "title": "غرفة المحبة",
+  "created": true,
+  "owner": "Test08"
+ },
+ {
+  "id": "b8310165-3d01-40cd-a2c7-df86121173df",
+  "title": "غرفة ملوك السعودية",
+  "created": true,
+  "owner": "Test13"
+ },
+ {
+  "id": "f90915ff-e13e-43d0-b151-17377d4aa79f",
+  "title": "غرفة الأثرياء",
+  "created": true,
+  "owner": "Test18"
+ },
+ {
+  "id": "2abcda5b-2fe7-43ed-9765-cba12b38751f",
+  "title": "غرفة الضحك",
+  "created": true,
+  "owner": "Test23"
+ },
+ {
+  "id": "a31f9e46-9482-42fa-afb6-193710398654",
+  "title": "غرفة الليل",
+  "created": true,
+  "owner": "Test28"
+ },
+ {
+  "id": "9765f57c-7b41-458c-8fe0-1901882564e6",
+  "title": "غرفة النجوم",
+  "created": true,
+  "owner": "Test33"
+ },
+ {
+  "id": "6cef559b-14c3-4116-b7bb-12865f250820",
+  "title": "غرفة القهوة",
+  "created": true,
+  "owner": "Test38"
+ }
+]
