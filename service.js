@@ -5,14 +5,14 @@
    - exposes /health and /status for keep-alive pings
    No secrets in the repo: tokens live on the disk volume or in the platform's env. */
 const http=require('http'), fs=require('fs'), path=require('path');
-const DATA=process.env.DATA_DIR||'/data';
+const DATA=process.env.DATA_DIR||'/tmp/data'; try{fs.mkdirSync(DATA,{recursive:true});}catch(e){}
 const FILE=path.join(DATA,'accounts.json');
 const HB_MS=Number(process.env.HB_MS||12000), CONC=Number(process.env.CONC||32);
 const SUP=process.env.SUPABASE_URL, KEY=process.env.SUPABASE_ANON_KEY;
 if(!SUP||!KEY){ console.error('SUPABASE_URL / SUPABASE_ANON_KEY env required'); process.exit(1); }
-if(!fs.existsSync(FILE)){ console.error('missing '+FILE+' (put accounts.json on the disk volume)'); process.exit(1); }
+if(!fs.existsSync(FILE)){ fs.writeFileSync(FILE,'[]'); console.log('waiting for accounts via POST /admin/state'); }
 let accounts=JSON.parse(fs.readFileSync(FILE,'utf8'));
-const rooms=JSON.parse(fs.readFileSync(path.join(DATA,'rooms.json'),'utf8'));
+let rooms=[]; try{ rooms=JSON.parse(fs.readFileSync(path.join(DATA,'rooms.json'),'utf8')); }catch(e){ rooms=JSON.parse(fs.readFileSync(path.join(__dirname,'rooms-template.json'),'utf8')); }
 const call=async(p,o={})=>{const c=new AbortController();const t=setTimeout(()=>c.abort(),35000);try{const h={apikey:KEY,...(o.headers||{})};if(o.token)h.Authorization='Bearer '+o.token;if(o.body!==undefined)h['Content-Type']='application/json';const r=await fetch(SUP+p,{method:o.method||'GET',headers:h,body:o.body===undefined?undefined:JSON.stringify(o.body),signal:c.signal});const x=await r.text();return{status:r.status,ok:r.ok,txt:x};}finally{clearTimeout(t);}};
 const rpc=(n,a,t)=>call('/rest/v1/rpc/'+n,{method:'POST',token:t,body:a||{}});
 let inflight=0;const q=[];const gate=()=>new Promise(r=>{if(inflight<CONC){inflight++;r();}else q.push(r);});const rel=()=>{inflight--;const n=q.shift();if(n){inflight++;n();}};
