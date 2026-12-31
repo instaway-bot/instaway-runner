@@ -41,7 +41,7 @@ with a fresh token per account: one cloud-browser tab on instaway.stream running
 - `lib/watch-ladder.sh` — probes `/auth/v1/health` every 30s and starts `ladder.sh` after three
   consecutive healthy probes (a good window gets used even between wakes).
 - `lib/probe_online.js` — counts members with `last_seen < 25s` per room.
-- `start-runner.sh` — loop of rotate + run2 (older 2-file runner), kept for reference.
+- `start-runner.sh` — loop of rotate + the older `run2.js` runner (run2.js itself is local-only and superseded by run3.js; use run3).
 
 Start a single run:
 ```
